@@ -5,7 +5,7 @@ const port = 3000;
 
 app.use(express.JSON());
 
-app.get();
+app.get("/tasks");
 app.get();
 app.post();
 app.put();
