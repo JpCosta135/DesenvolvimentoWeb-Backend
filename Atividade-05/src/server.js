@@ -5,11 +5,11 @@ const port = 3000;
 
 app.use(express.JSON());
 
-app.get()
-app.get()
-app.post()
-app.put()
-app.delete()
+app.get();
+app.get();
+app.post();
+app.put();
+app.delete();
 
 app.listen(port, () => {
     console.log(`Server started on port ${port}`);
