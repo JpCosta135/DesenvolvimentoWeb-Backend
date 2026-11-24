@@ -8,6 +8,15 @@ app.use(express.JSON());
 
 
 
+app.get()
+app.get()
+app.post()
+app.put()
+app.delete()
+
+
+
+
 
 
 app.listen(port, () => {
