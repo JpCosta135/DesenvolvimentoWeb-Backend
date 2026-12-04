@@ -16,8 +16,8 @@ app.post('/auth/register', (req, res) => {
         return res.status(400).json({error: 'senha deve ter ao menos 6 caracteres'})
     }
     const normalizedEmail = email.trim().toLowerCase();
-
     const emailExists = users.some((u) => u.email === normalizedEmail);
+
     if (emailExists) {
         return res.status(409).json({error: 'este e-mail já está cadastrado.'})
     }
@@ -35,8 +35,8 @@ app.post('/auth/register', (req, res) => {
         name: user.name,
         email: user.email,
         createdAt: user.createdAt,
-    })
-})
+    });
+});
 app.post('/auth/login', (req, res) => {
 
 })
