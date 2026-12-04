@@ -26,8 +26,16 @@ app.post('/auth/register', (req, res) => {
         name: name.trim(),
         email: normalizedEmail,
         passwordHash: hashPassword(password),
-    }
+        createdAt: new Date().toISOString()
+    };
+    users.push(user);
 
+    return res.status(201).json({
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        createdAt: user.createdAt,
+    })
 })
 app.post('/auth/login', (req, res) => {
 
