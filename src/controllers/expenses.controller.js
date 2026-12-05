@@ -30,6 +30,7 @@ const getAllExpenses = async (req, res) => {
 };
 const getExpense = (req, res) => {};
 const getAllCategories = (req, res) => {};
+
 const updateExpense = (req, res) => {};
 const deleteExpense = (req, res) => {};
 
