@@ -17,7 +17,6 @@ const getAllExpenses = async (req, res) => {
     try {
         const pagina = Math.max(parseInt(req.query.pagina) || 1,1);
         const limite = Math.min(parseInt(req.query.limite || 20,1),100);
-
         const despesas = await service.listar(req.usuarioId, {
             categoria: req.query.categoria,
             data:   req.query.date
