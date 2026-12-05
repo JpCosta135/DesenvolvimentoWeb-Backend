@@ -13,7 +13,21 @@ const createExpense = async (req, res) => {
                 return res.status(500).json({ erro: "Erro interno do servidor."});
         }
 };
-const getAllExpenses = (req, res) => {};
+const getAllExpenses = async (req, res) => {
+    try {
+        const pagina = Math.max(parseInt(req.query.pagina) || 1,1);
+        const limite = Math.min(parseInt(req.query.limite || 20,1),100);
+
+        const despesas = await service.listar(req.usuarioId, {
+            categoria: req.query.categoria,
+            data:   req.query.date
+
+        })
+    } catch (err) {
+        console.error(err);
+        return res.status(500).json ({erro: "Erro interno do servidor."});
+    }
+};
 const getExpense = (req, res) => {};
 const getAllCategories = (req, res) => {};
 const updateExpense = (req, res) => {};
