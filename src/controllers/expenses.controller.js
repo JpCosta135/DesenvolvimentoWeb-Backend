@@ -1,10 +1,15 @@
+import database from './database';
+
+
+
+
 const createExpense = async (req, res) => {
 
 }
 const getAllExpenses = (req, res) => {
 
 }
-const getExpense    =    (req, res) => {
+const getExpense   =  (req, res) => {
 
 }
 const getAllCategories = (req, res) => {
