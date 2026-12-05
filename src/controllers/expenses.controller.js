@@ -1,19 +1,25 @@
-app.post('/expenses', async (req, res) => {
+const createExpense = async (req, res) => {
 
-})
-app.get('/expenses', (req, res) => {
+}
+const getAllExpenses = (req, res) => {
 
-})
-app.get('/expenses/:id', (req, res) => {
+}
+const getExpense    =    (req, res) => {
 
-})
-app.get('/categories', (req, res) => {
+}
+const getAllCategories = (req, res) => {
 
-})
-app.put('/expenses/:id', (req, res) => {
+}
+const updateExpense = (req, res) => {
 
-})
-app.delete('/expenses/:id', (req, res) => {
+}
+const deleteExpense = (req, res) => {
 
-})
+}
 
+export {createExpense,
+        updateExpense,
+        deleteExpense,
+        getAllCategories,
+        getExpense,
+        getAllExpenses}
