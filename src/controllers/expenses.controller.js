@@ -1,6 +1,6 @@
-import database from './database';
+import Database from './database';
 
-
+const db = new Database();
 
 
 const createExpense = async (req, res) => {
