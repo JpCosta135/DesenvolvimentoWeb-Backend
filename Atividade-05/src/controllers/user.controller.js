@@ -1,7 +1,4 @@
 
-
-
-
 app.post('/auth/register', (req, res) => {
     const {name, email, password} = req.body;
     if (!name || typeof name !== 'string' || name.trim().length < 2) {
