@@ -3,34 +3,14 @@ import {Router} from "express";
 
 expenseRouter.post("/expenses",createExpense());
 
-
 expenseRouter.get("/expenses",getAllExpenses());
 expensesRouter.get("expenses/:id",getExpense());
-expensesRouter.get();
+expensesRouter.get("/categories",getAllCategories());
 
-expensesRouter.put();
+expensesRouter.put("/expenses/:id",updateExpense());
 
-expenseRouter.delete();
+expenseRouter.delete("/expenses/:id",deleteExpense());
 
-app.post('/expenses', async (req, res) => {
-
-})
-app.get('/expenses', (req, res) => {
-
-})
-app.get('/expenses/:id', (req, res) => {
-
-})
-app.put('/expenses/:id', (req, res) => {
-
-})
-app.delete('/expenses/:id', (req, res) => {
-
-})
-
-app.get('/categories', (req, res) => {
-
-})
 
 const expenseRouter = new Router();
 
