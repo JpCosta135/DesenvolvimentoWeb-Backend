@@ -1,6 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const app = express();
+
 const crypto = require('crypto');
 const PORT = process.env.PORT || 3000;
 app.use(express.json());
@@ -18,7 +19,6 @@ app.post('/auth/register', (req, res) => {
     }
     const normalizedEmail = email.trim().toLowerCase();
     const emailExists = users.some((u) => u.email === normalizedEmail);
-
     if (emailExists) {
         return res.status(409).json({error: 'este e-mail já está cadastrado.'})
     }
@@ -30,7 +30,6 @@ app.post('/auth/register', (req, res) => {
         createdAt: new Date().toISOString()
     };
     users.push(user);
-
     return res.status(201).json({
         id: user.id,
         name: user.name,
@@ -38,13 +37,34 @@ app.post('/auth/register', (req, res) => {
         createdAt: user.createdAt,
     });
 });
-app.post('/auth/login', (req, res) => {
-
-})
+app.post('/auth/login', async (req, res) => {
+    try {
+        const {email, senha} = req.body;
+    if (!email || !senha) {
+        return res.status(400).json({erro: "Email e senha são obrigatórios."});
+    }
+    const usuario = await buscarUsuarioPorEmail(email);
+    const senhaOk = usuario && (await bcrypt.compare(senha, usuario.senhaHash))
+    if (!senhaOk) {
+        return res.status(401).json({erro: "Credenciais inválidas."});
+    }
+    const token = jwt.sign(
+        {sub: usuario.id},
+        process.env.JWT_SECRET,
+        {expiresIn: "1h"}
+    );
+    return res.status(200).json({
+        token,
+        usuario: {id: usuario.id, nome: usuario.nome, email: usuario.email},
+    });
+} catch (err) {
+    console.log(err);
+    return res.status(500).json({ erro: "Erro interno do servidor." });
+}
+});
 app.post('/expenses', (req, res) => {
 
 })
-
 app.get('/categories', (req, res) => {
 
 })
@@ -54,11 +74,9 @@ app.get('/expenses', (req, res) => {
 app.get('/expenses/:id', (req, res) => {
 
 })
-
 app.put('/expenses/:id', (req, res) => {
 
 })
-
 app.delete('/expenses/:id', (req, res) => {
 
 })
