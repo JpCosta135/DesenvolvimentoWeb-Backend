@@ -58,4 +58,4 @@ const userLogin = async (req, res) => {
 };
 
 
-export
+export {userRegister, userLogin}
