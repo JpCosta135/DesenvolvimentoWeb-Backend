@@ -1,11 +1,14 @@
-class ExpensensesRepository {
+class Repository {
 
-    
         constructor() {
+            this.users = [];
             this.expenses = [];
             this.categories = [];
         }
 
+        insert(newUser) {
+          this.users.push(newUser);
+        }
         insert(newExpense) {
             this.expenses.push(newExpense);
         }
@@ -21,7 +24,6 @@ class ExpensensesRepository {
         updateExpense(id, {value, date, category}) {
             const index = this.expenses.findIndex(e => e.id === id);
             this.expenses[index] = {...this.expenses[index], value, date, category}
-
         }
         deleteExpense() {
             const index = this.expenses.findIndex(e => e.id === id);
@@ -29,9 +31,6 @@ class ExpensensesRepository {
         }
 
 
-
-
-
 }
 
-export default ExpensensesRepository;
+export default Repository;
