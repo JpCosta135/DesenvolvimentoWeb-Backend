@@ -1,12 +1,11 @@
 import {Router} from "express";
 
 
-expenseRouter.post("/", (req, res) => {
+expenseRouter.post("/expenses",createExpense());
 
-})
 
-expenseRouter.get();
-expensesRouter.get();
+expenseRouter.get("/expenses",getAllExpenses());
+expensesRouter.get("expenses/:id",getExpense());
 expensesRouter.get();
 
 expensesRouter.put();
