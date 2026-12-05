@@ -70,12 +70,10 @@ app.post('/expenses', async (req, res) => {
         if (typeof valor !== "number" || !Number.isFinite(valor) || valor <= 0) {
             return res.status(400).json({erro: "Valor deve ser um número maior que zero."});
         }
-
         const dataDespesa = data ? new Date(data) : new Date();
         if (isNaN(dataDespesa.getTime())) {
             return res.status(400).json({erro: "Data inválida."});
         }
-
         const despesa = await salvarDespesa({
             descricao: descricao.trim(),
             valor,
