@@ -1,6 +1,8 @@
-require('dotenv').config();
-const express = require('express');
+import express from 'express';
+import router from './router';
 
+
+const express = require('express');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
