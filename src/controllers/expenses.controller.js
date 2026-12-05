@@ -13,6 +13,7 @@ const createExpense = async (req, res) => {
                 return res.status(500).json({ erro: "Erro interno do servidor."});
         }
 };
+
 const getAllExpenses = (req, res) => {
 };
 const getExpense = (req, res) => {
