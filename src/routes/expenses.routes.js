@@ -1,5 +1,18 @@
 import {Router} from "express";
 
+
+expenseRouter.post("/", (req, res) => {
+
+})
+
+expenseRouter.get
+expensesRouter.get
+expensesRouter.get
+
+expensesRouter.put
+
+expenseRouter.delete
+
 app.post('/expenses', async (req, res) => {
 
 })
