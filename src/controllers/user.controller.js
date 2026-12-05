@@ -38,6 +38,7 @@ const userRegister = (req, res) => {
         createdAt: user.createdAt,
     });
 };
+
 const userLogin = async (req, res) => {
     try {
         const {email, senha} = req.body;
