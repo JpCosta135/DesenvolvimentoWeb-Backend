@@ -1,14 +1,10 @@
+import {Router} from 'express';
+import expensesRouter from "./expenses.router.js";
+import userRouter from "./user.routes.js";
 
+const router = new Router();
 
-app.post('/auth/register', (req, res) => {
+router.use(userRouter);
+router.use(expensesRouter);
 
-});
-app.post('/auth/login', async (req, res) => {
-
-});
-app.post('/expenses', async (req, res) => {
-
-})
-app.get('/categories', (req, res) => {
-
-})
+export default router;

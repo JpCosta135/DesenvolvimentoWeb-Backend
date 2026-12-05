@@ -1,3 +1,5 @@
+import {Router} from "express";
+
 app.post('/expenses', async (req, res) => {
 
 })
@@ -13,3 +15,11 @@ app.put('/expenses/:id', (req, res) => {
 app.delete('/expenses/:id', (req, res) => {
 
 })
+
+app.get('/categories', (req, res) => {
+
+})
+
+const expenseRouter = new Router();
+
+export default expenseRouter;
