@@ -91,9 +91,11 @@ app.post('/expenses', async (req, res) => {
 app.get('/categories', (req, res) => {
 
 })
+
 app.get('/expenses', (req, res) => {
 
 })
+
 app.get('/expenses/:id', (req, res) => {
 
 })
