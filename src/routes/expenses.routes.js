@@ -3,7 +3,6 @@ import {Router} from "express";
 import {}
 from "./controller/expenses.controller.js";
 
-
 const expenseRouter = new Router();
 
 expenseRouter.post("/expenses",createExpense);
