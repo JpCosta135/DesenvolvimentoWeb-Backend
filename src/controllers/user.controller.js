@@ -1,5 +1,5 @@
 
-const createUser = (req, res) => {
+const userRegister = (req, res) => {
     const {name, email, password} = req.body;
     if (!name || typeof name !== 'string' || name.trim().length < 2) {
         return res.status(400).json({error: 'Nome deve ter ao menos 2 caracteres.'});
@@ -31,7 +31,7 @@ const createUser = (req, res) => {
     });
 };
 
-app.post('/auth/login', async (req, res) => {
+const userLogin = async (req, res) => {
     try {
         const {email, senha} = req.body;
         if (!email || !senha) {
@@ -55,7 +55,7 @@ app.post('/auth/login', async (req, res) => {
         console.log(err);
         return res.status(500).json({ erro: "Erro interno do servidor." });
     }
-});
+};
 
 
 export
