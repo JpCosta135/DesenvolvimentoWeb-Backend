@@ -1,3 +1,7 @@
+
+
+
+
 app.post('/auth/register', (req, res) => {
     const {name, email, password} = req.body;
     if (!name || typeof name !== 'string' || name.trim().length < 2) {
@@ -29,6 +33,7 @@ app.post('/auth/register', (req, res) => {
         createdAt: user.createdAt,
     });
 });
+
 app.post('/auth/login', async (req, res) => {
     try {
         const {email, senha} = req.body;
