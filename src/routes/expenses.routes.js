@@ -5,13 +5,13 @@ expenseRouter.post("/", (req, res) => {
 
 })
 
-expenseRouter.get
-expensesRouter.get
-expensesRouter.get
+expenseRouter.get();
+expensesRouter.get();
+expensesRouter.get();
 
-expensesRouter.put
+expensesRouter.put();
 
-expenseRouter.delete
+expenseRouter.delete();
 
 app.post('/expenses', async (req, res) => {
 
