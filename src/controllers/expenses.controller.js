@@ -8,9 +8,11 @@ const getAllCategories = (req, res) => {};
 const updateExpense = (req, res) => {};
 const deleteExpense = (req, res) => {};
 
-export {createExpense,
+export {
+        createExpense,
         updateExpense,
         deleteExpense,
         getAllCategories,
         getExpense,
-        getAllExpenses}
+        getAllExpenses
+        }
