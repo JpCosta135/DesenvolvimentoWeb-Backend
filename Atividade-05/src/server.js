@@ -1,7 +1,5 @@
 require('dotenv').config();
 const express = require('express');
-const app = express();
-const crypto = require('crypto');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
