@@ -1,7 +1,6 @@
 require('dotenv').config();
 const express = require('express');
 const app = express();
-
 const crypto = require('crypto');
 const PORT = process.env.PORT || 3000;
 app.use(express.json());
@@ -62,9 +61,35 @@ app.post('/auth/login', async (req, res) => {
     return res.status(500).json({ erro: "Erro interno do servidor." });
 }
 });
-app.post('/expenses', (req, res) => {
+app.post('/expenses', async (req, res) => {
+    try {
+        const { descricao, valor, categoria , data } = req.body;
+        if (!descricao || typeof descricao !== 'string') {
+            return res.status(400).json({erro: "Descrição é obrigatória."});
+        }
+        if (typeof valor !== "number" || !Number.isFinite(valor) || valor <= 0) {
+            return res.status(400).json({erro: "Valor deve ser um número maior que zero."});
+        }
 
+        const dataDespesa = data ? new Date(data) : new Date();
+        if (isNaN(dataDespesa.getTime())) {
+            return res.status(400).json({erro: "Data inválida."});
+        }
+
+        const despesa = await salvarDespesa({
+            descricao: descricao.trim(),
+            valor,
+            categoria: categoria ?? "outros",
+            data: dataDespesa,
+            usuarioId: req.usuarioId,
+        });
+        return res.status(201).json(despesa)
+    } catch (err) {
+        console.log(err);
+        return res.status(500).json({erro: "Erro interno do servidor."});
+    }
 })
+
 app.get('/categories', (req, res) => {
 
 })
@@ -74,9 +99,11 @@ app.get('/expenses', (req, res) => {
 app.get('/expenses/:id', (req, res) => {
 
 })
+
 app.put('/expenses/:id', (req, res) => {
 
 })
+
 app.delete('/expenses/:id', (req, res) => {
 
 })
