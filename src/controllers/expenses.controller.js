@@ -2,13 +2,13 @@ import Repository from "../repository"
 Repository = new Repository()
 
 const createExpense = async (req, res) => {
-        try {
+    try {
         const {erro, dados } = validarDespesa(req.body);
         if (erro) return res.status(400).json({ erro });
 
         const despesa = await salvarDespesa({ ...dados, usuarioId: req.usuarioId });
         return res.status(201).json({ despesa });
-        } catch (err) {
+    } catch (err) {
                 console.error(err);
                 return res.status(500).json({ erro: "Erro interno do servidor."});
         }
