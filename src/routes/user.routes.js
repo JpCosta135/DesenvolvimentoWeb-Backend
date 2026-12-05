@@ -1,17 +1,11 @@
 import {Router} from "express";
+import {userLogin, userRegister} from "../controllers/user.controller";
 
 const userRouter = new Router();
 
 
-app.post ("/auth/register", async (req, res) => {
-
-})
-app.post ("/auth/login", async (req, res) => {
-
-})
-
-
-
+userRouter.post("/auth/register", userRegister );
+userRouter.post("/auth/login", userLogin);
 
 
 export default userRouter;
