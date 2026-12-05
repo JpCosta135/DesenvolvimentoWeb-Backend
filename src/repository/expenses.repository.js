@@ -13,3 +13,5 @@ class ExpensensesRepository {
 
 
 }
+
+export default ExpensensesRepository;
