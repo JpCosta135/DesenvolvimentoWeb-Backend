@@ -1,5 +1,5 @@
-import Database from './database';
-const db = new Database();
+import Repository from "../repository"
+Repository = new Repository()
 
 const createExpense = async (req, res) => {
 }

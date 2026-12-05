@@ -1,6 +1,5 @@
-import Database from './database';
-
-const db = new Database();
+import Repository from "../repository"
+Repository = new Repository()
 
 const userRegister = (req, res) => {
     const {name, email, password} = req.body;
