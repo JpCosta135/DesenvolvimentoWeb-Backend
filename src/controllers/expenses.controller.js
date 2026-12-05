@@ -5,7 +5,7 @@ const createExpense = async (req, res) => {
         try {
         const {erro, dados } = validarDespesa(req.body);
         if (erro) return res.status(400).json({ erro });
-        
+
         const despesa = await salvarDespesa({ ...dados, usuarioId: req.usuarioId });
         return res.status(201).json({ despesa });
         } catch (err) {
@@ -14,28 +14,14 @@ const createExpense = async (req, res) => {
         }
 };
 const getAllExpenses = (req, res) => {
-
-
-
 };
 const getExpense = (req, res) => {
-
-
-
 };
 const getAllCategories = (req, res) => {
-
-
-
 };
 const updateExpense = (req, res) => {
-
-
 };
 const deleteExpense = (req, res) => {
-
-
-
 };
 
 export {
