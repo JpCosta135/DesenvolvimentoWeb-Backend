@@ -21,7 +21,6 @@ const getAllExpenses = async (req, res) => {
         const despesas = await service.listar(req.usuarioId, {
             categoria: req.query.categoria,
             data:   req.query.date
-
         })
     } catch (err) {
         console.error(err);
