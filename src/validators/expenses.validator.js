@@ -5,12 +5,10 @@ const validarDespesa = (body) => {
         return { erro: "Descrição obrigatória." };
     }
     const valorNumerico = Number(valor);
-
     if (!Number.isFinite(valorNumerico) || valorNumerico <= 0) {
         return { erro: "O valor deve ser um número positivo." };
     }
     const dataConvertida = new Date(data);
-
     if (!data || Number.isNaN(dataConvertida.getTime())) {
         return { erro: "Data inválida." };
     }
@@ -20,7 +18,6 @@ const validarDespesa = (body) => {
     ) {
         return { erro: "Categoria inválida." };
     }
-
     return {
         dados: {
             descricao: descricao.trim(),

@@ -1,6 +1,5 @@
 const validarCadastro = (body) => {
     const { name, email, password } = body;
-
     if (!name || typeof name !== "string" || name.trim().length < 2) {
         return { erro: "Nome deve ter pelo menos 2 caracteres." };
     }
