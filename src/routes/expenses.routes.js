@@ -5,8 +5,6 @@ import auth from "../middlewares/auth.js";
 
 
 const expenseRouter = new Router();
-
-
 expenseRouter.use(auth)
 
 expenseRouter.post("/expenses",createExpense);
