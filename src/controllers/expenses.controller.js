@@ -26,7 +26,6 @@ const getAllExpenses = async (req, res) => {
         return res.status(500).json ({erro: "Erro interno do servidor."});
     }
 };
-
 const getExpense = async (req, res) => {
     try {
         const id = Number(req.params.id);
@@ -44,13 +43,34 @@ const getExpense = async (req, res) => {
     }
 
 };
-const getAllCategories = (req, res) => {
-
+const getAllCategories = async (req, res) => {
+    try {
+        const categoria = await service.listar(req.usuarioId);
+        return res.status(200).json(categorias);
+    } catch (err) {
+        console.error(err);
+        return res.status(500).json({ erro: "Erro interno do servidor."});
+    }
 };
-const updateExpense = (req, res) => {
-
+const updateExpense = async (req, res) => {
+    try {
+        const {erro: erroId, id} = lerId(req.params.id);
+        if (erroId) return res.status(400).json({erro: erroId});
+        const {erro, dados} = validarDespesa(req.body);
+        if (erro) return res.status(400).json({erro});
+        const despesa = await service.atualizar(id, req.usuarioId, dados);
+        if (!despesa) {
+            return res.status(404).json({erro: "Despesa não encontrada."});
+        }
+        return res.status(200).json(despesa);
+    } catch (err) {
+        console.error(err);
+        return res.status(500).json({ erro: "Erro interno do servidor."});
+    }
 };
-const deleteExpense = (req, res) => {
+
+
+const deleteExpense = async (req, res) => {
 
 };
 
