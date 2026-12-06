@@ -1,13 +1,13 @@
 import Repository from "../repository"
 
 const userRegister = (req, res) => {
-    const {name, email, password} = req.body;
-    if (!name || typeof name !== 'string' || name.trim().length < 2) {
+    const {nome, email, senha} = req.body;
+    if (!nome || typeof name !== 'string' || name.trim().length < 2) {
         return res.status(400).json({
             error: 'Nome deve ter ao menos 2 caracteres.'
             });
     }
-    if (!email || typeof email !== 'string' || email.includes('@')) {
+    if (!email || typeof email !== 'string' || !email.includes('@')) {
         return res.status(400).json({
             error: 'Email inválido.'
         });
@@ -24,9 +24,9 @@ const userRegister = (req, res) => {
     }
     const user = {
         id: nextUserId++,
-        name: name.trim(),
+        nome: nome.trim(),
         email: normalizedEmail,
-        passwordHash: hashPassword(password),
+        senhaHash: senhaHash(senha),
         createdAt: new Date().toISOString()
     };
     users.push(user);
