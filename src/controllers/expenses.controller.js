@@ -69,9 +69,19 @@ const updateExpense = async (req, res) => {
     }
 };
 
-
 const deleteExpense = async (req, res) => {
-
+    try {
+        const {erro: erroId, id} = lerId(req.params.id);
+        if (erroId) return res.status(400).json({erro: erroId});
+        const removida = await service.remover(id, req.usuarioId);
+        if (!removida) {
+            return res.status(404).json({erro: "Despesa não encontrada."})
+        }
+        return res.status(204).send();
+    } catch (err) {
+        console.error(err);
+        return res.status(500).json({ erro: "Erro interno do servidor."});
+    }
 };
 
 export { createExpense,
