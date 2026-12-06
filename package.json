@@ -5,8 +5,8 @@
   "type": "module",
   "main": "server.js",
   "scripts": {
-    "dev": "tsx watch server.js",
-    "start": "tsx server.js"
+    "dev": "tsx watch src/server.js",
+    "start": "tsx src/server.js"
   },
   "repository": {
     "type": "git",
