@@ -1,8 +1,13 @@
 import {Router} from "express";
 import {createExpense, deleteExpense, getAllCategories,
     getAllExpenses, getExpense, updateExpense} from "../controllers/expenses.controller.js";
+import auth from "../middlewares/auth.js";
+
 
 const expenseRouter = new Router();
+
+
+expenseRouter.use(auth)
 
 expenseRouter.post("/expenses",createExpense);
 expenseRouter.get("/expenses",getAllExpenses);
