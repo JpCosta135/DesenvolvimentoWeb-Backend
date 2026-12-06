@@ -1,6 +1,6 @@
 import {Router} from "express";
 import {createExpense, deleteExpense, getAllCategories,
-    getAllExpenses, getExpense, updateExpense} from "../controllers/expenses.controller";
+    getAllExpenses, getExpense, updateExpense} from "../controllers/expenses.controller.js";
 
 const expenseRouter = new Router();
 

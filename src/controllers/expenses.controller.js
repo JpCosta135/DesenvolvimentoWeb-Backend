@@ -12,7 +12,7 @@ const createExpense = async (req, res) => {
                 console.error(err);
                 return res.status(500).json({ erro: "Erro interno do servidor."});
         }
-};cle
+};
 const getAllExpenses = async (req, res) => {
     try {
         const pagina = Math.max(parseInt(req.query.pagina) || 1,1);
