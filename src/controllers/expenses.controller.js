@@ -1,4 +1,4 @@
-import Repository from "../repository"
+import Repository from "../repository.js"
 
 const createExpense = async (req, res) => {
     try {

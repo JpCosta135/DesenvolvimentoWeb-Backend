@@ -1,4 +1,4 @@
-import Repository from "../repository"
+import Repository from "../repository.js"
 
 const userRegister = (req, res) => {
     const {nome, email, senha} = req.body;
