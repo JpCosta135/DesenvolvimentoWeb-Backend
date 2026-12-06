@@ -20,7 +20,7 @@ model Category {
   id        Int    @id @default(autoincrement())
   nome      String
   usuarioId Int
-  usuario   User   @relation(fieds: [usuarioId], references: [id])
+  usuario   User   @relation(fields: [usuarioId], references: [id])
 
   @@unique([usuarioId, nome])
 }

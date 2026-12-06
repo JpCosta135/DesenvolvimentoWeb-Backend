@@ -6,10 +6,10 @@ class Repository {
             this.categories = [];
         }
 
-        insert(newUser) {
+        insertUser(newUser) {
           this.users.push(newUser);
         }
-        insert(newExpense) {
+        insertExpense(newExpense) {
             this.expenses.push(newExpense);
         }
         getAllExpenses(){
