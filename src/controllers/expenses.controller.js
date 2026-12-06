@@ -1,5 +1,4 @@
 import Repository from "../repository"
-Repository = new Repository()
 
 const createExpense = async (req, res) => {
     try {
