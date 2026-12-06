@@ -2,9 +2,11 @@
   "name": "desenvolvimentoweb-backende",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "type": "module",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "tsx watch server.js",
+    "start": "tsx server.js"
   },
   "repository": {
     "type": "git",
@@ -12,6 +14,15 @@
   },
   "private": true,
   "devDependencies": {
-    "express": "^5.3.0"
+    "prisma": "^7.10.1",
+    "tsx": "^4.23.15"
+  },
+  "dependencies": {
+    "@prisma/adapter-better-sqlite3": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "bcrypt": "^6.0.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3"
   }
 }
