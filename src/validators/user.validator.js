@@ -4,7 +4,6 @@ const validarCadastro = (body) => {
     if (!name || typeof name !== "string" || name.trim().length < 2) {
         return { erro: "Nome deve ter pelo menos 2 caracteres." };
     }
-
     if (
         !email ||
         typeof email !== "string" ||
@@ -12,7 +11,6 @@ const validarCadastro = (body) => {
     ) {
         return { erro: "E-mail inválido." };
     }
-
     if (
         !password ||
         typeof password !== "string" ||
@@ -20,7 +18,6 @@ const validarCadastro = (body) => {
     ) {
         return { erro: "A senha deve ter pelo menos 6 caracteres." };
     }
-
     return {
         dados: {
             nome: name.trim(),
@@ -29,7 +26,6 @@ const validarCadastro = (body) => {
         }
     };
 };
-
 const validarLogin = (body) => {
     const { email, senha } = body;
 
