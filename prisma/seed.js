@@ -45,7 +45,7 @@ async function main() {
         });
     }
 
-    // Evita duplicar despesas se o seed for executado novamente
+
     const existingExpenses = await prisma.expense.count({
         where: { usuarioId: user.id },
     });
