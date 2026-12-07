@@ -1,7 +1,7 @@
 import {Router} from "express";
 import {createExpense, deleteExpense, getAllCategories,
     getAllExpenses, getExpense, updateExpense} from "../controllers/expenses.controller.js";
-import auth from "../middlewares/auth.js";
+import auth from "../outer/middlewares/auth.js";
 
 
 const expenseRouter = new Router();

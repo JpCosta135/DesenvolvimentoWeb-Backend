@@ -1,5 +1,5 @@
 import bcrypt from "bcrypt";
-import { prisma } from "../lib/prisma.js";
+import { prisma } from "../../lib/prisma.js";
 
 const cadastrarUsuario = async ({ nome, email, senha }) => {
     const emailNormalizado = email.trim().toLowerCase();
